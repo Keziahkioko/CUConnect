@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); /* Color palette and base styles for CUConnect */
+:root{
+  --brand-primary: #0d6efd;       /* Bootstrap primary */
+  --brand-accent: #6610f2;        /* Accent */
+  --bg-soft: #f8f9fa;
+  --card-bg: #ffffff;
+  --muted: #6c757d;
+  --shadow-strong: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+/* Typography override */
+body{
+  background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+  font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #212529;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.navbar {
+  background: linear-gradient(90deg, rgba(13,110,253,0.95), rgba(102,16,242,0.95));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 2px 8px rgba(16,24,40,0.06);
+}
+.navbar .nav-link {
+  color: rgba(255,255,255,0.92) !important;
+}
+.navbar .btn-outline-light {
+  border-color: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* Hero / landing */
+.hero-card {
+  background: linear-gradient(135deg, rgba(13,110,253,0.12), rgba(102,16,242,0.06));
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.hero-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+
+/* Cards and sections */
+.card {
+  border: none;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-strong);
+  border-radius: 10px;
+}
+.card-header.bg-primary {
+  background: linear-gradient(90deg,var(--brand-primary), var(--brand-accent));
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* Stat cards */
+.stat-card {
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: #fff;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.stat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+.stat-card .card-title { font-weight:600; }
+
+/* Buttons */
+.btn-primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+.btn-outline-success {
+  color: var(--brand-accent);
+  border-color: rgba(102,16,242,0.25);
+}
+.btn-danger {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+/* Button gradients */
+.btn-gradient {
+  background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+}
+.btn-gradient-outline {
+  border: 1px solid rgba(102,16,242,0.12);
+  color: #4f2ce6;
+  background: transparent;
+}
+
+/* Alerts */
+.alert-primary {
+  background: linear-gradient(90deg, rgba(13,110,253,0.08), rgba(102,16,242,0.04));
+  border: 1px solid rgba(13,110,253,0.06);
+  color: var(--brand-primary);
+}
+
+/* Elevated cards */
+.card {
+  border-radius: 12px;
+}
+
+/* Table improvements */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(13,110,253,0.02);
+}
+.table thead th {
+  border-bottom: 2px solid rgba(0,0,0,0.06);
+  font-weight:600;
+}
+
+/* Badges */
+.badge-custom-yes { background: linear-gradient(90deg,#28a745,#2ecc71); color:#fff; }
+.badge-custom-no  { background: linear-gradient(90deg,#e55353,#dc3545); color:#fff; }
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid rgba(0,0,0,0.04);
+  padding: 1.25rem 0;
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align:center;
+  background: linear-gradient(180deg, rgba(245,246,250,0.6), transparent);
+}
+
+/* Utility */
+.lead { font-size: 1.05rem; }
+.small-muted { color: var(--muted); font-size:0.9rem; }
+.table-responsive { margin-top: 1rem; }
+
+/* Responsive tweaks */
+@media (max-width: 575.98px){
+  .navbar .nav-item + .nav-item { margin-left: 0.35rem; }
+  .card { padding: 0.6rem; }
+}
+
+/* Small responsive tweaks */
+@media (max-width: 767.98px){
+  .hero-card { padding: 1.25rem; }
+  .card-header .h4 { font-size: 1.05rem; }
+}

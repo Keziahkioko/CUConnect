@@ -1,0 +1,54 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Registration Confirmation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9 col-sm-12">
+        <div class="card shadow-lg border-0 rounded-lg mt-5">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="fw-light my-4">🎉 Registration & Group Assignment</h3>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <p class="lead">Thank you, <strong>{{ member.name }}</strong>! Your details have been recorded.</p>
+                
+                {% if allocated %}
+                    <div class="alert alert-success mt-3" role="alert">
+                        <h4 class="alert-heading">✅ Success! Your Group Assignment:</h4>
+                        <hr>
+                        <p><strong>Group Name:</strong> {{ group.name }}</p>
+                        <p><strong>Meeting Area:</strong> {{ group.residence_area }}</p>
+                        <p class="mb-0">You have been placed based on proximity. Your leader, <strong>{{ leader_name }}</strong>, will reach out to you soon.</p>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning mt-3" role="alert">
+                        <h4 class="alert-heading">⚠️ Group Assignment Pending</h4>
+                        <p>The system is currently at maximum capacity for your area. You have been recorded as <strong>Unassigned</strong>. Administration has been alerted and you will be placed manually when space becomes available.</p>
+                    </div>
+                {% endif %}
+
+                <hr class="my-4">
+
+                <h4 class="mb-3">Purchase Bible Study Guide</h4>
+                {% if member.guide_purchased %}
+                    <div class="alert alert-info">
+                        <p class="mb-0">You have already paid for the guide. Your group leader will deliver it to you shortly.</p>
+                    </div>
+                {% else %}
+                    <h3>Purchase Bible Study Guide</h3>
+                    <p>The official Bible Study Guide costs <b>Ksh 10/-</b> (Test Price).</p>
+
+                    <form action="{% url 'myapp:initiate_payment' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="member_id" value="{{ member.id }}">
+                        <button type="submit" class="btn btn-primary" style="background: linear-gradient(to right, #007bff, #6610f2); border: none; padding: 10px 20px; color: white; border-radius: 5px;">
+                               💳 Pay Ksh 10 via M-Pesa STK Push
+                        </button>
+</form>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

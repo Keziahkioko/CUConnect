@@ -1,0 +1,39 @@
+{% extends "myapp/base.html" %}
+{% block title %}Check Registration Status{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-7">
+        <div class="card shadow p-4">
+            <h2 class="card-title text-center mb-4">Member Status Lookup</h2>
+            
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'myapp:lookup' %}">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="alert alert-danger my-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-gradient btn-lg">Find My Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

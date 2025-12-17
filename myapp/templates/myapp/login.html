@@ -1,0 +1,44 @@
+{% extends "myapp/base.html" %}
+{% block title %}Staff Login{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Administrative Access Login</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Make the form POST explicitly to the app's login URL so it does not post to admin -->
+                    <form method="post" action="/staff/login/">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                Your username and password didn't match. Please try again.
+                            </div>
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">Username</label>
+                            <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">Password</label>
+                            <input type="password" name="password" id="id_password" class="form-control" required>
+                        </div>
+                        
+                        <input type="hidden" name="next" value="{% url 'myapp:main_dashboard' %}">
+                        <button type="submit" class="btn btn-success w-100">Log In</button>
+                        <div class="text-center mt-3">
+                            <!-- explicit absolute path to avoid accidental resolution to admin URLs -->
+                            <a href="{% url 'myapp:password_reset' %}">Forgot Password?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
